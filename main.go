@@ -13,4 +13,10 @@ func main() {
 	payloadImport := SendToImportSQS(1)
 	// Step 3: import data
 	RunImport(payloadImport)
+
+	// Step 4: jalankan combiner (gabungkan invalid)
+	payloadCombiner := SQSPayload_Combiner{JobID: 1}
+	finalS3Path := RunCombiner(payloadCombiner)
+	fmt.Println("🎯 Final Invalid Combined File uploaded to:", finalS3Path)
+	
 }
